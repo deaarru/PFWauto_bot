@@ -201,10 +201,19 @@ with sync_playwright() as p:
         else None,
     )
 
-    page.goto("https://pfwgo.com/#/", wait_until="domcontentloaded", timeout=30000)
-    page.wait_for_timeout(4000)
-
     try:
+        for percobaan in range(1, 4):
+            try:
+                print(f"[{ACCOUNT_NAME}] Membuka pfwgo.com (percobaan {percobaan}/3)...")
+                page.goto("https://pfwgo.com/#/", wait_until="domcontentloaded", timeout=60000)
+                page.wait_for_timeout(4000)
+                break
+            except Exception as nav_err:
+                if percobaan == 3:
+                    raise nav_err
+                print(f"[{ACCOUNT_NAME}] Gagal memuat halaman ({nav_err}), coba ulang dalam 10 detik...")
+                page.wait_for_timeout(10000)
+
         proses_login(page)
         page.wait_for_selector("text=Langkah Hari Ini", timeout=25000)
         tutup_semua_popup(page)
