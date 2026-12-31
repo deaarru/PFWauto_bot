@@ -269,4 +269,4 @@ with sync_playwright() as p:
         langkah_awal = None
         sudah_reload_pancingan = False
 
-        while (time.time
+        while (time.time() - mulai) < DURASI_SESI_DETIK:
